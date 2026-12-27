@@ -76,10 +76,12 @@ export const createPrintf = (configuration?: Configuration): Printf => {
           result += boolean(boundValue) ? 'true' : 'false';
         } else if (token.conversion === 'B') {
           result += boolean(boundValue) ? 'TRUE' : 'FALSE';
-        } else if (token.conversion === 'c') {
-          result += boundValue;
-        } else if (token.conversion === 'C') {
-          result += String(boundValue).toUpperCase();
+        } else if (token.conversion === 'c' || token.conversion === 'C') {
+          if (Number.isInteger(boundValue) && boundValue >= 0 && boundValue <= 0x10FFFF) {
+            boundValue = String.fromCodePoint(boundValue);
+          }
+
+          result += token.conversion === 'c' ? boundValue : String(boundValue).toUpperCase();
         } else if (token.conversion === 'i' || token.conversion === 'd') {
           boundValue = String(Math.trunc(boundValue));
 

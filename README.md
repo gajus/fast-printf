@@ -74,9 +74,12 @@ To run the benchmark yourself please see [`./benchmark`](./benchmark).
 ## Printf Cheatsheet
 
 ```ts
-// %c character
+// %c character or numeric Unicode code point
 printf('%c', 'b');
-// => 'c'
+// => 'b'
+
+printf('%c', 98);
+// => 'b'
 
 // %C converts to uppercase character (if not already)
 printf('%C', 'b');
