@@ -26,6 +26,14 @@ test('interpolates %C', (t) => {
   t.is(printf('%C', 'a'), 'A');
 });
 
+test('interpolates numeric character codes', (t) => {
+  t.is(printf('%c %c', 'J', 74), 'J J');
+  t.is(printf('%C', 106), 'J');
+  t.is(printf('%c', 0x1F600), '😀');
+  t.is(printf('%c', '74'), '74');
+  t.is(printf('%c', -1), '-1');
+});
+
 test('interpolates %i', (t) => {
   t.is(printf('%i', 123), '123');
 });
